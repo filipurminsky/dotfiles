@@ -19,6 +19,10 @@ brew "felixkratz/formulae/sketchybar"
 # Text calculator for natural language expressions with a vim-style TUI
 brew "nasedkinpv/tap/numr"
 
+# Password manager (Sqlit DB passwords live here as the source of truth)
+cask "1password"
+# 1Password CLI (`op read op://…` feeds secrets to scripts and CLIs)
+cask "1password-cli"
 # i3-like tiling window manager for macOS
 cask "nikitabobko/tap/aerospace"
 # AWS Client VPN (the sketchybar VPN indicator reads its log)

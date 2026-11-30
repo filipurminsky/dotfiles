@@ -126,6 +126,9 @@ Move `migrate.dmg` over by AirDrop or a USB stick — not a cloud folder.
    Code (installed by bootstrap, with its plugins — just run `claude`), Docker
    Desktop, and the browsers' own sync.
 6. Re-add the aerc Gmail app password to the keychain (see **Notes** below).
+   Re-enter the Sqlit database passwords too: Sqlit keeps them in the login
+   Keychain (service `sqlit`), which doesn't move with the migration image.
+   Open each connection in Sqlit and paste its password from 1Password.
 7. Grant permissions when macOS asks: **Accessibility** for AeroSpace and
    Karabiner-Elements (plus its driver extension), **Location** for
    WiFiSSIDHelper (Wi-Fi name in the bar), **Bluetooth** for btbattery.
