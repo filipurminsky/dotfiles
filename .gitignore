@@ -31,6 +31,9 @@
 # sqlit: connection URLs can embed DB passwords; saved queries are work data
 .config/sqlit/connections.json
 .config/sqlit/queries/
+# settings.json also stores the expanded connection tree (connection, schema
+# and table names), so it travels in the migration image instead
+.config/sqlit/settings.json
 
 # ── Claude Code: track hand-written config, exclude per-machine state ─
 # settings.json, keybindings.json and statusline-command.sh ARE tracked;

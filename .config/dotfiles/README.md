@@ -15,8 +15,8 @@ in place — no symlinks. Works identically on macOS and Ubuntu (via Linuxbrew).
 - `.config/lazygit/config.yml`
 - `.config/zellij/config.kdl`
 - Other tool configs: `ghostty`, `karabiner`, `zathura`, `aerc` (minus
-  accounts), `gh` (`config.yml` only), `glow`, `lazydocker`, `sqlit` (settings
-  and keymap, not connections)
+  accounts), `gh` (`config.yml` only), `glow`, `lazydocker`, `sqlit` (keymap
+  only — `settings.json` stores connection and table names)
 - Claude Code: `.claude/settings.json`, `keybindings.json`, `statusline-command.sh`
 - Codex: `.config/dotfiles/codex-config.toml` (portable preferences)
 - Hand-written scripts in `.local/bin/`
@@ -88,7 +88,7 @@ paths=(
   .local/share/atuin/key          # atuin encryption key (also in password manager)
   .config/aerc                    # incl. untracked account and credential files
   .config/tmuxp                   # session templates (private paths)
-  .config/sqlit/connections.json .config/sqlit/queries
+  .config/sqlit/connections.json .config/sqlit/queries .config/sqlit/settings.json
   .config/helm/repositories.yaml  # chart repos incl. their credentials
   .config/fabric/.env             # API keys
   .config/configstore             # Snyk token
@@ -171,7 +171,7 @@ dotfiles config status.showUntrackedFiles no
 #   macOS  -> Homebrew -> brew bundle (Brewfile + Brewfile.macos casks/fonts/
 #             JDKs/App Store apps)
 # then OMZ, zsh plugins, nvim/yazi configs + plugins, TPM, fnm + Node,
-# global npm packages (Brewfile.npm), Sqlit (with MySQL support), Claude Code
+# global npm packages (Brewfile.npm), Sqlit (MySQL + PostgreSQL drivers), Claude Code
 # + plugins, optional zsh login shell, git identity, and on macOS the desktop
 # stack (sketchybar helpers + launchd agents, macOS defaults, first AeroSpace
 # launch). A failed package is reported as a !! warning, not fatal; re-run

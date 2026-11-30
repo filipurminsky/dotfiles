@@ -213,14 +213,14 @@ if [ "$MODE" = full ] && [ ! -d "$HOME/.sdkman" ]; then
 fi
 
 # 10. Sqlit (full only) ------------------------------------------------------
-# Sqlit is distributed on PyPI rather than Homebrew. PyMySQL enables the MySQL
-# connections used by this setup. Pin the known-good release for reproducible
+# Sqlit is distributed on PyPI rather than Homebrew. PyMySQL and psycopg2 are
+# the drivers for the MySQL and PostgreSQL connections used by this setup. Pin the known-good release for reproducible
 # bootstraps; upgrade it deliberately with `uv tool upgrade sqlit-tui`.
 if [ "$MODE" = full ] && have uv; then
   if ! uv tool list | grep -q '^sqlit-tui '; then
     record "uvtool:sqlit-tui"
-    info "Installing Sqlit with MySQL support"
-    uv tool install 'sqlit-tui==1.6.5' --with PyMySQL
+    info "Installing Sqlit with MySQL + PostgreSQL drivers"
+    uv tool install 'sqlit-tui==1.7.0' --with PyMySQL --with psycopg2-binary
   fi
 fi
 
