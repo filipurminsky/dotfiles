@@ -1,0 +1,3 @@
+# Strip machine-private keys before they reach the public repo (filter is
+# defined in ~/.dotfiles/config by bootstrap.sh).
+settings.json filter=strip-automode

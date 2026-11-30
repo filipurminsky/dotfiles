@@ -168,6 +168,10 @@ dotfiles checkout
 #       xargs -I{} sh -c 'mkdir -p ~/.dotfiles-backup/$(dirname {}); mv {} ~/.dotfiles-backup/{}'
 #   then re-run: dotfiles checkout
 dotfiles config status.showUntrackedFiles no
+# Strip employer-only `autoMode` from ~/.claude/settings.json on commit
+# (bootstrap.sh sets this too; set it before any commit on a new machine)
+dotfiles config filter.strip-automode.clean "jq 'del(.autoMode)'"
+dotfiles config filter.strip-automode.required true
 
 # Run the installer. It auto-detects the OS:
 #   Linux  -> apt prereqs -> Linuxbrew -> brew bundle (Brewfile)

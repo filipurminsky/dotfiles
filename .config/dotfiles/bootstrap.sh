@@ -38,6 +38,15 @@ confirm() {
 # leaves anything that pre-existed untouched. One fact per line, deduped.
 MANIFEST="$HOME/.local/state/dotfiles/bootstrap.manifest"
 mkdir -p "$(dirname "$MANIFEST")"
+
+# ~/.claude/settings.json holds an employer-specific `autoMode` block that must
+# never reach the public repo. ~/.claude/.gitattributes routes the file through
+# this clean filter, which drops the key on every `dotfiles add`. `required`
+# makes a commit fail (rather than leak) if jq is missing.
+if [ -d "$HOME/.dotfiles" ]; then
+  git --git-dir="$HOME/.dotfiles" config filter.strip-automode.clean "jq 'del(.autoMode)'"
+  git --git-dir="$HOME/.dotfiles" config filter.strip-automode.required true
+fi
 record() { grep -qxF "$1" "$MANIFEST" 2>/dev/null || echo "$1" >> "$MANIFEST"; }
 # Record paths only when this bootstrap run is about to create them.  Teardown
 # uses these entries as its ownership boundary and leaves pre-existing paths

@@ -47,6 +47,11 @@ ZVM_ESCAPE_KEYTIMEOUT=0.2
 
 source $ZSH/oh-my-zsh.sh
 
+# Commands typed with a leading space stay out of history (for one-off
+# secrets). Oh My Zsh's lib/history.zsh sets this too; stated here so it
+# doesn't depend on that default. Atuin honours the leading space as well.
+setopt HIST_IGNORE_SPACE
+
 # --- Theme-dependent prompt config ----------------------------------------
 # Must stay here: it wraps the agnoster theme's build_prompt, so the theme
 # has to be loaded first (Oh My Zsh loads it inside the source line above,
