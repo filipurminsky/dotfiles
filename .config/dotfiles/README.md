@@ -119,30 +119,32 @@ Move `migrate.dmg` over by AirDrop or a USB stick — not a cloud folder.
    display names in the restored `~/.config/finicky/finicky.js`. Run
    `python3 ~/.config/dotfiles/setup-finicky.py` from your macOS desktop
    session. It resolves the new profile directories, adjusts the router import
-   to your home directory, and loads the login agent. Select Finicky when
-   macOS asks for your default browser. Full macOS bootstrap runs this same
+   to your home directory, and loads the login agent. Full macOS bootstrap runs this same
    step automatically if you restore the rules and profiles beforehand.
 
-3. Merge `~/.claude/automode.private.json` back into `~/.claude/settings.json`
+3. **Choose Finicky as the default browser (macOS).** Select **Use Finicky**
+   when prompted, or open **System Settings → Desktop & Dock → Default web
+   browser** and select **Finicky**.
+4. Merge `~/.claude/automode.private.json` back into `~/.claude/settings.json`
    (it is the `autoMode` key, kept out of this public repo).
-4. Shell history:
+5. Shell history:
    ```sh
    atuin login -u filipurminsky          # password + key from step 1
    atuin sync
    ```
-5. Sign in again where a token was deliberately left behind: `gh auth login`,
+6. Sign in again where a token was deliberately left behind: `gh auth login`,
    GitHub Copilot (`:Copilot auth` in Neovim), `codex login`, `gemini`, Claude
    Code (installed by bootstrap, with its plugins — just run `claude`), Docker
    Desktop, and the browsers' own sync.
-6. Re-add the aerc Gmail app password to the keychain (see **Notes** below).
+7. Re-add the aerc Gmail app password to the keychain (see **Notes** below).
    Re-enter the Sqlit database passwords too: Sqlit keeps them in the login
    Keychain (service `sqlit`), which doesn't move with the migration image.
    Open each connection in Sqlit and paste its password from 1Password.
-7. Grant permissions when macOS asks: **Accessibility** for AeroSpace and
+8. Grant permissions when macOS asks: **Accessibility** for AeroSpace and
    Karabiner-Elements (plus its driver extension), **Location** for
    WiFiSSIDHelper (Wi-Fi name in the bar), **Bluetooth** for btbattery.
-8. Log out and back in once, so the menu-bar and input-source defaults apply.
-9. Open tmux and press `prefix + I` if the plugins didn't install. Neovim's
+9. Log out and back in once, so the menu-bar and input-source defaults apply.
+10. Open tmux and press `prefix + I` if the plugins didn't install. Neovim's
    plugins are pre-installed; Mason tools and treesitter parsers finish on the
    first launch.
 
@@ -194,6 +196,9 @@ dotfiles config filter.strip-automode.required true
 # once it is fixed — every step is idempotent.
 ~/.config/dotfiles/bootstrap.sh
 ```
+
+After a full macOS setup, complete the default-browser step in the
+[new-machine checklist](#2-on-the-new-machine) to enable Finicky routing.
 
 ### Light mode
 For lightweight boxes (servers, containers, throwaway VMs) where you only want
