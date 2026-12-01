@@ -81,6 +81,12 @@ if manifest_has "launchagent:com.filipurminsky.sketchybar-wifi-ssid" && [ -f "$W
   rm -f "$WIFI_AGENT"
 fi
 
+if manifest_has "launchagent:local.finicky.login"; then
+  info "Removing the Finicky login agent"
+  launchctl bootout "gui/$UID/local.finicky.login" 2>/dev/null || true
+  rm -f "$HOME/Library/LaunchAgents/local.finicky.login.plist"
+fi
+
 for service in sketchybar borders micstatus; do
   label="com.filipurminsky.desktop.$service"
   agent="$HOME/Library/LaunchAgents/$label.plist"

@@ -33,6 +33,8 @@ cask "brave-browser"
 cask "codex"
 # Docker Desktop: container engine, CLI and GUI
 cask "docker-desktop"
+# Route links to Brave profiles
+cask "finicky", args: { appdir: "~/Applications" }
 # Web browser
 cask "firefox"
 cask "font-jetbrains-mono-nerd-font"

@@ -283,6 +283,9 @@ fi
 # AeroSpace registers itself at login. launchd supervises SketchyBar, borders
 # and the mic watcher; helpers are compiled before their agents are installed.
 if [ "$MODE" = full ] && [ "$OS" = "Darwin" ]; then
+  info "Configuring Finicky for Brave profiles"
+  python3 "$HOME/.config/dotfiles/setup-finicky.py" || warn "Finicky setup incomplete; see the message above."
+
   SB="$HOME/.config/sketchybar"
 
   if [ -f "$SB/bin/btbattery.swift" ]; then

@@ -88,6 +88,7 @@ paths=(
   .local/share/atuin/key          # atuin encryption key (also in password manager)
   .config/aerc                    # incl. untracked account and credential files
   .config/tmuxp                   # session templates (private paths)
+  .config/finicky/finicky.js      # private URL rules and Brave display names
   .config/sqlit/connections.json .config/sqlit/queries .config/sqlit/settings.json
   .config/helm/repositories.yaml  # chart repos incl. their credentials
   .config/fabric/.env             # API keys
@@ -114,6 +115,14 @@ Move `migrate.dmg` over by AirDrop or a USB stick — not a cloud folder.
    gpgconf --kill gpg-agent              # pick up the copied keyring
    hdiutil detach /Volumes/migrate && rm ~/Downloads/migrate.dmg
    ```
+   For Finicky, open Brave and create or restore the two profiles using the
+   display names in the restored `~/.config/finicky/finicky.js`. Run
+   `python3 ~/.config/dotfiles/setup-finicky.py` from your macOS desktop
+   session. It resolves the new profile directories, adjusts the router import
+   to your home directory, and loads the login agent. Select Finicky when
+   macOS asks for your default browser. Full macOS bootstrap runs this same
+   step automatically if you restore the rules and profiles beforehand.
+
 3. Merge `~/.claude/automode.private.json` back into `~/.claude/settings.json`
    (it is the `autoMode` key, kept out of this public repo).
 4. Shell history:
