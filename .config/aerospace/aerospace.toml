@@ -35,6 +35,10 @@ default-root-container-orientation = 'auto'
 
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 
+# Lets sketchybar's front_app item refresh when focus moves between windows of
+# the same app (shows the Brave profile of the focused window).
+on-focus-changed = ['exec-and-forget /opt/homebrew/bin/sketchybar --trigger aerospace_focus_change']
+
 automatically-unhide-macos-hidden-apps = false
 
 # ──────────────────────────────────────────────────────────────

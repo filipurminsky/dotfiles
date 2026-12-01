@@ -13,4 +13,13 @@ fi
 
 __icon_map "$APP"
 
-sketchybar --set "$NAME" icon="$icon_result" label="$APP"
+LABEL="$APP"
+# Brave appends the profile to window titles ("Page - Brave – Personal")
+# once more than one profile exists. Show it next to the app name.
+if [ "$APP" = "Brave Browser" ]; then
+  TITLE=$(/opt/homebrew/bin/aerospace list-windows --focused --format '%{window-title}' 2>/dev/null | head -1)
+  PROFILE=$(printf '%s' "$TITLE" | sed -n 's/.* - Brave – \(.*\)$/\1/p')
+  [ -n "$PROFILE" ] && LABEL="$APP · $PROFILE"
+fi
+
+sketchybar --set "$NAME" icon="$icon_result" label="$LABEL"

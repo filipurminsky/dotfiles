@@ -149,8 +149,11 @@ sketchybar --add item spaces_driver left \
 ##### Focused app #####
 # Name only — the app icon here duplicated the workspace icons and read as
 # a second, unrelated indicator.
+# aerospace_focus_change: window focus moved within the same app (e.g. between
+# Brave windows of different profiles) — front_app_switched misses that.
+sketchybar --add event aerospace_focus_change
 sketchybar --add item front_app left \
-  --subscribe front_app front_app_switched mouse.entered mouse.exited \
+  --subscribe front_app front_app_switched aerospace_focus_change mouse.entered mouse.exited \
   --set front_app \
     icon.drawing=off \
     label.font="$FONT:Bold:13.0" \
