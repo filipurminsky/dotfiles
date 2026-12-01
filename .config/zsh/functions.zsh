@@ -1,16 +1,30 @@
 # Custom shell functions
 # Auto-sourced by Oh My Zsh from $ZSH_CUSTOM during `source $ZSH/oh-my-zsh.sh`.
 
-# Attach to (or create) a persistent tmux "main" session.
-tmain() {
-  [ -n "$TMUX" ] && exec zsh
+# Attach to (or create) a persistent tmux session by name. Work and personal
+# projects live in separate sessions so their windows never mix.
+# Inside tmux: switch to the target session, or just restart the shell if
+# already in it.
+_ts_attach() {
+  local name="$1"
 
-  if ! tmux has-session -t main 2>/dev/null; then
-    tmux new-session -d -s main
+  if ! tmux has-session -t "=$name" 2>/dev/null; then
+    tmux new-session -d -s "$name"
   fi
 
-  exec tmux attach -t main
+  if [ -n "$TMUX" ]; then
+    if [ "$(tmux display-message -p '#S')" = "$name" ]; then
+      exec zsh
+    fi
+    tmux switch-client -t "=$name"
+    return
+  fi
+
+  exec tmux attach -t "=$name"
 }
+
+ts_work()     { _ts_attach work; }
+ts_personal() { _ts_attach personal; }
 
 # Launch yazi as a navigation tool: on quit, cd the shell into the directory
 # yazi was last in (via --cwd-file). Official wrapper from the yazi docs.

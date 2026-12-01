@@ -4,7 +4,7 @@
 # (~/.config/zsh/*.zsh), which Oh My Zsh sources for you:
 #   exports.zsh    environment variables
 #   aliases.zsh    personal aliases
-#   functions.zsh  shell functions (tmain, nv, y, ...)
+#   functions.zsh  shell functions (ts_work, ts_personal, nv, y, ...)
 #   tools.zsh      tool init (fnm, sdkman, zoxide, iterm2)
 # Only theme-dependent prompt code lives here (see bottom), because it
 # must run after Oh My Zsh loads the theme.
