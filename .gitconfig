@@ -1,6 +1,16 @@
 ; Identity lives in ~/.gitconfig.local (untracked) so this file can be public.
 [include]
 	path = ~/.gitconfig.local
+; Identity by folder. Must stay below the include above so it wins.
+[includeIf "gitdir:~/work/"]
+	path = ~/.gitconfig-work
+[includeIf "gitdir:~/personal/"]
+	path = ~/.gitconfig-personal
+; Own config repos (dotfiles bare repo, ~/.config/nvim, ~/.config/yazi).
+[includeIf "gitdir:~/.dotfiles"]
+	path = ~/.gitconfig-personal
+[includeIf "gitdir:~/.config/"]
+	path = ~/.gitconfig-personal
 [core]
 	pager = delta
 [interactive]
@@ -59,3 +69,8 @@
 	cmd = nvim-diffbandit diff "$LOCAL" "$REMOTE"
 [alias]
 	conflicts = !nvim -c DiffBanditGit
+[gpg]
+	format = ssh
+[gpg "ssh"]
+	program = /opt/homebrew/bin/ssh-keygen
+	allowedSignersFile = ~/.ssh/allowed_signers

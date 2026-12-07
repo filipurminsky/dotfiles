@@ -9,3 +9,17 @@ git:
     - type: stdinFilter
       colorArg: always
       command: delta --dark --paging=never --side-by-side --line-numbers
+
+# Signature checks (lazygit itself runs git with signature display off).
+# %G? codes: G good, N unsigned, B bad, U good but unknown validity, E can't check.
+customCommands:
+  - key: '<ctrl+v>'
+    context: 'commits'
+    description: 'Verify signature of selected commit'
+    command: 'git log --show-signature -1 {{.SelectedCommit.Hash}}'
+    output: popup
+  - key: '<ctrl+x>'
+    context: 'commits'
+    description: 'Signature status of last 30 commits'
+    command: "git log --format='%G? %h %<(20,trunc)%an %s' -30 {{.SelectedCommit.Hash}}"
+    output: popup

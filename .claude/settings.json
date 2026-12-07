@@ -1,5 +1,4 @@
 {
-  "model": "opus",
   "permissions": {
     "deny": [
       "Read(~/.ssh/**)",
@@ -40,6 +39,7 @@
       "Edit(~/.gnupg/**)"
     ]
   },
+  "model": "opus",
   "hooks": {
     "UserPromptSubmit": [
       {
