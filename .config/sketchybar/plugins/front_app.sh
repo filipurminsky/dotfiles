@@ -14,11 +14,12 @@ fi
 __icon_map "$APP"
 
 LABEL="$APP"
-# Brave appends the profile to window titles ("Page - Brave – Personal")
+# Brave appends the profile to window titles ("Page - Brave - Personal";
+# separator is an ASCII hyphen, older builds used an en dash)
 # once more than one profile exists. Show it next to the app name.
 if [ "$APP" = "Brave Browser" ]; then
   TITLE=$(/opt/homebrew/bin/aerospace list-windows --focused --format '%{window-title}' 2>/dev/null | head -1)
-  PROFILE=$(printf '%s' "$TITLE" | sed -n 's/.* - Brave – \(.*\)$/\1/p')
+  PROFILE=$(printf '%s' "$TITLE" | sed -E -n 's/.* - Brave (-|–) (.*)$/\2/p')
   [ -n "$PROFILE" ] && LABEL="$APP · $PROFILE"
 fi
 
