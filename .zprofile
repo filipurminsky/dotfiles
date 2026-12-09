@@ -1,3 +1,7 @@
+# The following lines were added by Docker Desktop to add commands to your PATH.
+export PATH="$PATH:/Users/furminsky/.docker/bin"
+# End of Docker Desktop section.
+
 # ~/.zprofile — login-shell setup (tracked in dotfiles).
 #
 # Put Homebrew on PATH portably. macOS gets brew via /etc/paths.d, but Linux
@@ -14,3 +18,5 @@ unset _b
 
 # ~/.local/bin (hand-written scripts, Antigravity CLI)
 export PATH="$HOME/.local/bin:$PATH"
+
+eval "$(/opt/homebrew/bin/brew shellenv zsh)"

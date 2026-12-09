@@ -84,7 +84,7 @@ outer.bottom     = 0
 # ──────────────────────────────────────────────────────────────
 [mode.main.binding]
 
-alt-enter = 'exec-and-forget open -a /Applications/Ghostty.app'
+alt-enter = 'exec-and-forget open -b com.mitchellh.ghostty'
 
 # Focus / move  (i3 convention)
 # NOTE: AeroSpace grabs alt-hjkl and alt-shift-hjkl globally, so a terminal app
@@ -184,49 +184,36 @@ alt-shift-l = ['join-with right', 'mode main']
 esc = 'mode main'
 enter = 'mode main'
 
-t = ['exec-and-forget open -a /Applications/Ghostty.app', 'mode main']
-o = ['exec-and-forget open -a /Applications/Obsidian.app', 'mode main']
-f = ['exec-and-forget open -a /System/Library/CoreServices/Finder.app', 'mode main']
-q = ['exec-and-forget open -a "/System/Applications/QuickTime Player.app"', 'mode main']
-
-# Not installed yet — uncomment once they are:
-# s = ['exec-and-forget open -a /Applications/Slack.app', 'mode main']
-# g = ['exec-and-forget open -a /Applications/Telegram.app', 'mode main']
-# z = ['exec-and-forget open -a /Applications/Zen.app', 'mode main']
-# w = ['exec-and-forget open -a /Applications/WezTerm.app', 'mode main']
-# e = ['exec-and-forget open -a "/Applications/Final Cut Pro.app"', 'mode main']
-# b = ['exec-and-forget open -a /Applications/Brain.fm.app', 'mode main']
+# Launched by bundle ID, so it doesn't matter whether an app lives in
+# /Applications or ~/Applications (Ghostty and Obsidian are in the latter).
+t = ['exec-and-forget open -b com.mitchellh.ghostty', 'mode main']
+o = ['exec-and-forget open -b md.obsidian', 'mode main']
+f = ['exec-and-forget open -b com.apple.finder', 'mode main']
+q = ['exec-and-forget open -b com.apple.QuickTimePlayerX', 'mode main']
+k = ['exec-and-forget open -b net.kovidgoyal.kitty', 'mode main']
+p = ['exec-and-forget open -b com.1password.1password', 'mode main']
+b = ['exec-and-forget open -b com.brave.Browser', 'mode main']
 
 # ──────────────────────────────────────────────────────────────
 # Window rules
 # ──────────────────────────────────────────────────────────────
-# app-name-regex-substring is case-insensitive.
+# Match on bundle ID (`aerospace list-apps`), not app name: a name
+# substring like 'mail' would catch any app with "mail" in its name.
+# Only apps installed on this machine get a rule.
 [[on-window-detected]]
-if.app-name-regex-substring = 'telegram'
+if.app-id = 'com.apple.finder'
 run = 'layout floating'
 
 [[on-window-detected]]
-if.app-name-regex-substring = 'finder'
+if.app-id = 'com.apple.Safari'
 run = 'layout floating'
 
 [[on-window-detected]]
-if.app-name-regex-substring = 'safari'
+if.app-id = 'com.apple.mail'
 run = 'layout floating'
 
 [[on-window-detected]]
-if.app-name-regex-substring = 'discord'
-run = 'layout floating'
-
-[[on-window-detected]]
-if.app-name-regex-substring = 'mail'
-run = 'layout floating'
-
-[[on-window-detected]]
-if.app-name-regex-substring = 'trello'
-run = 'layout floating'
-
-[[on-window-detected]]
-if.app-name-regex-substring = 'quicktime'
+if.app-id = 'com.apple.QuickTimePlayerX'
 run = 'layout floating'
 
 [[on-window-detected]]
@@ -235,14 +222,6 @@ run = 'layout floating'
 
 # Utility and background apps. These open small dialogs or players that
 # shouldn't claim a tile and reflow the workspace around them.
-[[on-window-detected]]
-if.app-id = 'com.paloaltonetworks.GlobalProtect.client'
-run = 'layout floating'
-
-[[on-window-detected]]
-if.app-id = 'com.zscaler.zscaler'
-run = 'layout floating'
-
 [[on-window-detected]]
 if.app-id = 'com.apple.ActivityMonitor'
 run = 'layout floating'
@@ -255,6 +234,29 @@ run = 'layout floating'
 if.app-id = 'org.videolan.vlc'
 run = 'layout floating'
 
+[[on-window-detected]]
+if.app-id = 'com.amazonaws.acvc.osx'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'se.johnste.finicky'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.Preview'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.TextEdit'
+run = 'layout floating'
+
+# 1Password Quick Access shares the app ID with the main window; float it
+# so the workspace-5 rule below doesn't yank it off the current workspace.
+[[on-window-detected]]
+if.app-id = 'com.1password.1password'
+if.window-title-regex-substring = '^Quick Access'
+run = 'layout floating'
+
 # ──────────────────────────────────────────────────────────────
 # Home workspace per app. Applied whenever AeroSpace detects a window —
 # at login, on launch, and on the re-detection that follows a display
@@ -262,13 +264,18 @@ run = 'layout floating'
 # has no session save/restore.
 #
 # Only the first matching rule runs unless it sets check-further-callbacks,
-# so these sit below the floating rules above. None of them overlap today.
+# so these sit below the floating rules above. The one deliberate overlap: 1Password
+# Quick Access floats above and so never reaches the workspace-5 rule.
 # Bundle IDs come from `aerospace list-apps` — stable across renames.
 # ──────────────────────────────────────────────────────────────
 
-# 1 — terminal
+# 1 — terminals
 [[on-window-detected]]
 if.app-id = 'com.mitchellh.ghostty'
+run = 'move-node-to-workspace 1'
+
+[[on-window-detected]]
+if.app-id = 'net.kovidgoyal.kitty'
 run = 'move-node-to-workspace 1'
 
 # 2 — browsers
@@ -285,11 +292,6 @@ run = 'move-node-to-workspace 2'
 if.app-id = 'com.microsoft.teams2'
 run = 'move-node-to-workspace 3'
 
-# Slack isn't installed — bundle ID unverified, uncomment once it is.
-# [[on-window-detected]]
-# if.app-id = 'com.tinyspeck.slackmacgap'
-# run = 'move-node-to-workspace 3'
-
 # 4 — mail & calendar
 [[on-window-detected]]
 if.app-id = 'com.microsoft.Outlook'
@@ -303,7 +305,7 @@ run = 'move-node-to-workspace 4'
 if.app-id = 'com.readdle.SparkDesktop.appstore'
 run = 'move-node-to-workspace 4'
 
-# 5 — writing
+# 5 — writing & passwords
 [[on-window-detected]]
 if.app-id = 'md.obsidian'
 run = 'move-node-to-workspace 5'
@@ -311,6 +313,23 @@ run = 'move-node-to-workspace 5'
 [[on-window-detected]]
 if.app-id = 'com.microsoft.Word'
 run = 'move-node-to-workspace 5'
+
+[[on-window-detected]]
+if.app-id = 'com.1password.1password'
+run = 'move-node-to-workspace 5'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.Notes'
+run = 'move-node-to-workspace 5'
+
+# 6 — dev
+[[on-window-detected]]
+if.app-id = 'com.apple.dt.Xcode'
+run = 'move-node-to-workspace 6'
+
+[[on-window-detected]]
+if.app-id = 'com.electron.dockerdesktop'
+run = 'move-node-to-workspace 6'
 
 # ──────────────────────────────────────────────────────────────
 # External display takes everything. Every workspace is pinned to the

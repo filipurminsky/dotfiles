@@ -34,5 +34,3 @@ alias dotfiles='git --git-dir=$HOME/.dotfiles --work-tree=$HOME'
 # fd and rg are best used as their own commands (their flags differ from
 # find/grep), so they are intentionally left unaliased.
 
-# Agent sandbox control script (completion: $ZSH_CUSTOM/completions/_sandbox -> ~/personal/agent-sandbox).
-alias sandbox="$HOME/personal/agent-sandbox/bin/sandbox"

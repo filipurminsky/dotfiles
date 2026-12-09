@@ -37,6 +37,10 @@
 	followTags = true
 [fetch]
 	prune = true
+; Auth is by YubiKey SSH keys, so send GitHub HTTPS URLs over SSH. Remotes and
+; clone URLs stay as typed; git rewrites them on the fly.
+[url "git@github.com:"]
+	insteadOf = https://github.com/
 [rebase]
 	autostash = true
 	updateRefs = true
