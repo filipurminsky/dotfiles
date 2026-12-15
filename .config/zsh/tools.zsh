@@ -14,15 +14,14 @@
 # not visible to it — install versions with `fnm install` (e.g. `fnm install --lts`).
 command -v fnm >/dev/null && eval "$(fnm env --shell zsh --use-on-cd --version-file-strategy recursive)"
 
-# SDKMAN (eager: puts java/gradle/mvn on PATH; lazy-loading would hide them)
-export SDKMAN_DIR="$HOME/.sdkman"
-[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+# SDKMAN is initialized once, at the END of ~/.zshrc (it must come last).
+# It used to be sourced here too, which cost ~30ms per shell for nothing.
 
 # iTerm2 shell integration
 test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
 
 # zoxide (provides the `z` command; smarter cd with frecency)
-command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
+_cached_eval zoxide init zsh   # cached; see _cached_eval in ~/.zshrc
 
 # direnv — load each project's approved .envrc and unload it on leaving.
-command -v direnv >/dev/null && eval "$(direnv hook zsh)"
+_cached_eval direnv hook zsh

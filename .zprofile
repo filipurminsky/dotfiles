@@ -18,5 +18,3 @@ unset _b
 
 # ~/.local/bin (hand-written scripts, Antigravity CLI)
 export PATH="$HOME/.local/bin:$PATH"
-
-eval "$(/opt/homebrew/bin/brew shellenv zsh)"

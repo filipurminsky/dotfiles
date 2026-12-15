@@ -26,7 +26,27 @@ export ZSH_CUSTOM="$HOME/.config/zsh"
 
 # Theme — see https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
 ZSH_THEME="agnoster"
-DEFAULT_USER=$(whoami)
+DEFAULT_USER=${USER:-$(whoami)}   # $USER avoids forking whoami; fallback for containers
+
+# Run a tool's shell-init command (e.g. `zoxide init zsh`) via a cached copy of
+# its output instead of forking it on every shell start. The cache is rebuilt
+# when the tool's resolved binary path or mtime changes (i.e. on upgrade), so it
+# never goes stale. Only use for tools whose init output is static — NOT fnm,
+# whose output embeds a per-shell path. Returns 1 if the tool isn't installed.
+# Clear by hand with: rm -rf ~/.cache/zsh-init
+_cached_eval() {
+  local bin=${commands[$1]:A}
+  [[ -n $bin ]] || return 1
+  zmodload -F zsh/stat b:zstat
+  local stamp="# $bin $(zstat +mtime $bin)" line
+  local cache=${XDG_CACHE_HOME:-$HOME/.cache}/zsh-init/${(j:_:)${@//\//_}}.zsh
+  [[ -r $cache ]] && read -r line < $cache
+  if [[ $line != $stamp ]]; then
+    mkdir -p ${cache:h}
+    { print -r -- $stamp; "$@" } >| $cache || { rm -f $cache; return 1; }
+  fi
+  source $cache
+}
 
 # Which plugins to load (standard plugins in $ZSH/plugins/, custom in
 # $ZSH_CUSTOM/plugins/). Add wisely — too many slow down shell startup.
@@ -118,7 +138,7 @@ function zvm_after_select_vi_mode() { zle reset-prompt; }
 _init_keytools() {
   # fzf completion + key bindings (Ctrl-T files, Alt-C cd, Ctrl-R history).
   # Sourced first so atuin can override Ctrl-R below.
-  source <(fzf --zsh)
+  _cached_eval fzf --zsh
   # zsh-vi-mode and fzf's ** completion can both replace Tab. Restore
   # fzf-tab after their initialization; keep fzf's Ctrl-T and Alt-C bindings.
   if (( $+widgets[fzf-tab-complete] )); then
@@ -127,7 +147,7 @@ _init_keytools() {
   fi
   # atuin: SQLite-backed history search. Owns Ctrl-R (overrides fzf's).
   # --disable-up-arrow keeps Up as plain previous-command (predictable in vi).
-  eval "$(atuin init zsh --disable-up-arrow)"
+  _cached_eval atuin init zsh --disable-up-arrow
 }
 
 if [[ -z $NVIM ]]; then
