@@ -2,8 +2,5 @@
 # default Node (see node-versions), so npm exists when brew bundle runs.
 # Kept out of ~/Brewfile because a fresh machine has no npm during that pass.
 
-npm "corepack"
-# ACP adapter that lets editors (e.g. Neovim) drive Codex
-npm "@agentclientprotocol/codex-acp"
-# Snyk CLI: dependency and IaC security scanning
-npm "snyk"
+# Fast, disk-efficient package manager
+npm "pnpm"

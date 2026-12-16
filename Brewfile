@@ -19,6 +19,8 @@ brew "bitwarden-cli"
 brew "btop"
 # Prevent cloud misconfigurations during build-time for IaC tools
 brew "checkov"
+# Container runtimes with minimal setup (Docker engine without Docker Desktop)
+brew "colima"
 # Test your configuration files using Open Policy Agent
 brew "conftest"
 # Tool for interacting with remote images and registries
@@ -57,6 +59,8 @@ brew "helm"
 brew "imagemagick"
 # Tools and libraries to manipulate images in many formats
 brew "imagemagick-full"
+# Eclipse JDT language server for Java
+brew "jdtls"
 # Lightweight and flexible command-line JSON processor
 brew "jq"
 # Run local Kubernetes cluster in Docker
@@ -91,6 +95,8 @@ brew "neovim"
 brew "luarocks"
 # Tesseract OCR language data (tesseract itself comes in as a dependency)
 brew "tesseract-lang"
+# Smart card tools and middleware (PKCS#11, PKCS#15)
+brew "opensc"
 # OpenBSD freely-licensed SSH connectivity tools
 brew "openssh"
 # Archive tool; yazi's ouch.yazi uses it to preview archive contents
@@ -107,6 +113,8 @@ brew "resvg"
 brew "ripgrep"
 # Extremely fast Python linter, written in Rust
 brew "ruff"
+# Rust compiler and Cargo package manager
+brew "rust"
 # 7-Zip is a file archiver with a high compression ratio
 brew "sevenzip"
 # Static analysis tool for shell scripts
@@ -138,6 +146,8 @@ brew "w3m"
 # Blazing fast terminal file manager written in Rust, based on async I/O
 # Pinned to stable formula (not HEAD) to prevent breaking plugin API changes
 brew "yazi"
+# YubiKey Manager CLI
+brew "ykman"
 # Process YAML, JSON, XML, CSV and properties documents from the CLI
 brew "yq"
 # Terminal workspace (multiplexer) with batteries included
