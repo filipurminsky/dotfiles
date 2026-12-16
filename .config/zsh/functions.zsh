@@ -45,18 +45,23 @@ ff() {
     fzf --bind 'enter:become(aerospace focus --window-id {1})'
 }
 
-# Open a repo under ~/git in nvim, with tab-completion of subdirectories.
-nv() {
-  nvim "$HOME/git/$1"
-}
+# Open a project under ~/work (nvw) or ~/personal (nvp) in nvim, with
+# tab-completion of that directory's subdirectories.
+_nv_open() { nvim "$1/$2" }
+nvw() { _nv_open "$HOME/work" "$1" }
+nvp() { _nv_open "$HOME/personal" "$1" }
 
-_nv_completion() {
+_nv_dir_completion() {
+  local base
+  case $service in
+    nvw) base=$HOME/work ;;
+    nvp) base=$HOME/personal ;;
+  esac
   local -a subdirs
-  subdirs=(${HOME}/git/*(N/))
-  subdirs=(${subdirs:t})
-  _describe 'git subdirectory' subdirs
+  subdirs=(${base}/*(N/:t))
+  _describe "${base:t} subdirectory" subdirs
 }
-compdef _nv_completion nv
+compdef _nv_dir_completion nvw nvp
 
 # Pick a private tmuxp workspace, or open one directly with `tp cip`.
 # tmuxp attaches/switches to existing sessions and creates missing ones.
