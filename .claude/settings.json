@@ -94,6 +94,15 @@
             "command": "[ -n \"$TMUX_PANE\" ] && tmux set-option -w -t \"$TMUX_PANE\" @claude_working '⏳' || true"
           }
         ]
+      },
+      {
+        "matcher": "^(Bash|PowerShell)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/opt/homebrew/bin/atuin hook claude-code"
+          }
+        ]
       }
     ],
     "Stop": [
@@ -124,6 +133,37 @@
             "command": "[ -n \"$TMUX_PANE\" ] && tmux set-option -wu -t \"$TMUX_PANE\" @claude_working || true"
           }
         ]
+      },
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/opt/homebrew/bin/atuin hook claude-code"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "^(Bash|PowerShell)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/opt/homebrew/bin/atuin hook claude-code"
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "^(Bash|PowerShell)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/opt/homebrew/bin/atuin hook claude-code"
+          }
+        ]
       }
     ]
   },
@@ -145,6 +185,9 @@
     },
     "claude-sonnet-5-5": {
       "effortLevel": "medium"
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "xhigh"
     }
   },
   "remote": {
@@ -153,5 +196,6 @@
   "tui": "fullscreen",
   "theme": "dark",
   "editorMode": "vim",
+  "switchModelsOnFlag": true,
   "agentPushNotifEnabled": true
 }

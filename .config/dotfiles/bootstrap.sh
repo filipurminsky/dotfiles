@@ -6,10 +6,10 @@
 #
 # Usage: bootstrap.sh [--mode=light|full]   (default: full)
 #   full   the complete workstation: full Brewfile (+ macOS casks/fonts/App
-#          Store apps), Node via fnm + global npm packages, Claude Code and
-#          its plugins, macOS system defaults, optional SDKMAN, etc.
+#          Store apps), Node + pnpm via mise, Claude Code and its plugins,
+#          macOS system defaults, etc.
 #   light  editing/navigation core only: zsh+plugins, tmux+plugins,
-#          neovim+plugins, yazi, ripgrep, fzf, zoxide, fd. No Node/SDKMAN/GUI.
+#          neovim+plugins, yazi, ripgrep, fzf, zoxide, fd. No Node/mise/GUI.
 set -euo pipefail
 
 ZSH_CUSTOM="${ZSH_CUSTOM:-$HOME/.config/zsh}"
@@ -185,43 +185,22 @@ tmux new-session -d -s __tpm_install 2>/dev/null || true
 "$TPM/bin/install_plugins" >/dev/null 2>&1 || true
 tmux kill-session -t __tpm_install 2>/dev/null || true
 
-# 8. Node versions via fnm (full only) --------------------------------------
-# Versions live in node-versions next to this script, not hardcoded here —
-# edit that file to upgrade, then re-run.
-NODE_VERSIONS="$HOME/.config/dotfiles/node-versions"
-if [ "$MODE" = full ] && have fnm && [ -f "$NODE_VERSIONS" ]; then
-  record_new_path "$HOME/.local/share/fnm"
-  info "Installing Node versions via fnm (from node-versions)"
-  eval "$(fnm env --shell bash)"
-  while read -r ver tag _; do
-    case "$ver" in ''|\#*) continue ;; esac
-    fnm install "$ver" || warn "fnm install $ver failed"
-    if [ "$tag" = default ]; then
-      fnm default "$ver" || warn "fnm default $ver failed"
-    fi
-  done < "$NODE_VERSIONS"
-  # Point this shell at the new default so npm below resolves to it.
-  fnm use default >/dev/null 2>&1 || true
+# 8. Tools via mise: Node versions, pnpm, ... (full only) -------------------
+# mise itself comes from the Brewfile. What it installs is not hardcoded here:
+# it is the [tools] table of the tracked ~/.config/mise/config.toml — edit that
+# (or `mise use -g <tool>@<version>`) to upgrade, then re-run. Project-level
+# tools (mise.toml, .nvmrc) install on demand with `mise install` in the project.
+# mise replaced fnm (+ node-versions and Brewfile.npm) and SDKMAN.
+if [ "$MODE" = full ] && have mise && [ -f "$HOME/.config/mise/config.toml" ]; then
+  record_new_path "$HOME/.local/share/mise"
+  info "Installing mise tools (from ~/.config/mise/config.toml)"
+  # -C: resolve from $HOME, so only the global config applies wherever this runs.
+  mise -C "$HOME" install --yes || warn "mise install had failures — re-run: mise install"
+  # Put the new default Node etc. on PATH for the rest of this script.
+  eval "$(mise -C "$HOME" env --shell bash)" || true
 fi
 
-# 8b. Global npm packages (full only) ---------------------------------------
-# Separate bundle file because npm only exists after the fnm step above.
-# npm 12 blocks install scripts by default; snyk needs its postinstall to fetch
-# the CLI binary, so allow exactly that one, for this run only.
-if [ "$MODE" = full ] && have npm && [ -f "$HOME/Brewfile.npm" ]; then
-  info "Installing global npm packages from ~/Brewfile.npm"
-  npm_config_allow_scripts=snyk brew bundle --file="$HOME/Brewfile.npm" \
-    || warn "brew bundle (Brewfile.npm) had failures — re-run: brew bundle --file=~/Brewfile.npm"
-fi
-
-# 9. SDKMAN (optional, full only) -------------------------------------------
-if [ "$MODE" = full ] && [ ! -d "$HOME/.sdkman" ]; then
-  if confirm "Install SDKMAN (Java/Gradle/Maven)?"; then
-    record "sdkman"; curl -s "https://get.sdkman.io" | bash
-  fi
-fi
-
-# 10. Sqlit (full only) ------------------------------------------------------
+# 9. Sqlit (full only) -------------------------------------------------------
 # Sqlit is distributed on PyPI rather than Homebrew. PyMySQL and psycopg2 are
 # the drivers for the MySQL and PostgreSQL connections used by this setup. Pin the known-good release for reproducible
 # bootstraps; upgrade it deliberately with `uv tool upgrade sqlit-tui`.
@@ -233,7 +212,7 @@ if [ "$MODE" = full ] && have uv; then
   fi
 fi
 
-# 10b. Claude Code + its plugins (full only) ---------------------------------
+# 9b. Claude Code + its plugins (full only) ----------------------------------
 # Native installer (self-updating, lives in ~/.local/bin + ~/.local/share/claude).
 # Settings, keybindings and statusline come from this repo; plugins listed under
 # enabledPlugins in ~/.claude/settings.json are installed here so they are
@@ -256,7 +235,7 @@ if [ "$MODE" = full ]; then
   fi
 fi
 
-# 11. Default login shell -> zsh (servers default to bash) ------------------
+# 10. Default login shell -> zsh (servers default to bash) ------------------
 ZSH_BIN="$(command -v zsh || true)"
 if [ -n "$ZSH_BIN" ] && [ "${SHELL:-}" != "$ZSH_BIN" ]; then
   if confirm "Set zsh ($ZSH_BIN) as your login shell?"; then
@@ -266,7 +245,7 @@ if [ -n "$ZSH_BIN" ] && [ "${SHELL:-}" != "$ZSH_BIN" ]; then
   fi
 fi
 
-# 12. Machine-local git identity -------------------------------------------
+# 11. Machine-local git identity -------------------------------------------
 if [ ! -f "$HOME/.gitconfig.local" ]; then
   if [ -t 0 ]; then
     record_new_file "$HOME/.gitconfig.local"
@@ -279,7 +258,7 @@ if [ ! -f "$HOME/.gitconfig.local" ]; then
   fi
 fi
 
-# 13. macOS desktop: aerospace + sketchybar + borders (full, Darwin only) ---
+# 12. macOS desktop: aerospace + sketchybar + borders (full, Darwin only) ---
 # AeroSpace registers itself at login. launchd supervises SketchyBar, borders
 # and the mic watcher; helpers are compiled before their agents are installed.
 if [ "$MODE" = full ] && [ "$OS" = "Darwin" ]; then

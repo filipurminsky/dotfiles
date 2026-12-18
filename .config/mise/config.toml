@@ -1,0 +1,19 @@
+# Global mise config (tracked in dotfiles). mise manages tool versions here; it
+# replaced fnm and SDKMAN. Wired into the shell in shims mode — see
+# ~/.config/zsh/tools.zsh for why. Per-directory env vars stay with direnv.
+#   defaults      [tools] below        (`mise use -g <tool>@<version>` edits it)
+#   per project   mise.toml or .nvmrc  (`mise use node@24` in the project)
+# `mise install` installs whatever applies in the current directory.
+
+[tools]
+# The first version is the default `node`. The others are only installed, for
+# projects that pin them (.nvmrc, mise.toml). This list replaced
+# ~/.config/dotfiles/node-versions.
+node = ["26.13.1", "24.22.3", "20.20.2"]
+# Standalone pnpm, so it is on PATH whichever Node version is active (it used
+# to be an npm global inside one Node install, via ~/Brewfile.npm).
+pnpm = "latest"
+
+[settings]
+# Read .nvmrc / .node-version, as fnm did. mise ignores them unless enabled.
+idiomatic_version_file_enable_tools = ["node"]

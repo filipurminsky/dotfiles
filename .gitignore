@@ -69,7 +69,6 @@
 .config/tfenv/versions/
 .config/tfenv/version
 .config/tfenv/version.prev
-.config/iterm2/AppSupport
 .config/homebrew/trust.json
 .config/homebrew/trust.json.lock
 .config/cagent/.cagent_first_run

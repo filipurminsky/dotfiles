@@ -1,6 +1,0 @@
-# Global npm packages. Bundled by bootstrap.sh AFTER fnm has installed the
-# default Node (see node-versions), so npm exists when brew bundle runs.
-# Kept out of ~/Brewfile because a fresh machine has no npm during that pass.
-
-# Fast, disk-efficient package manager
-npm "pnpm"

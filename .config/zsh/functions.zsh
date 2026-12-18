@@ -1,10 +1,4 @@
-# Custom shell functions
-# Auto-sourced by Oh My Zsh from $ZSH_CUSTOM during `source $ZSH/oh-my-zsh.sh`.
-
-# Attach to (or create) a persistent tmux session by name. Work and personal
-# projects live in separate sessions so their windows never mix.
-# Inside tmux: switch to the target session, or just restart the shell if
-# already in it.
+# Attach to (or create) a tmux session; inside tmux, switch to it.
 _ts_attach() {
   local name="$1"
 
@@ -26,8 +20,7 @@ _ts_attach() {
 ts_work()     { _ts_attach work; }
 ts_personal() { _ts_attach personal; }
 
-# Launch yazi as a navigation tool: on quit, cd the shell into the directory
-# yazi was last in (via --cwd-file). Official wrapper from the yazi docs.
+# yazi, then cd to the directory it was in on quit.
 y() {
   local tmp cwd
   tmp="$(mktemp -t yazi-cwd.XXXXXX)"
@@ -37,16 +30,12 @@ y() {
   rm -f -- "$tmp"
 }
 
-# Fuzzy-pick any open window (across all workspaces) and focus it.
-# aerospace prints "<window-id> | <app> | <title>", so {1} is the window id.
-# `become` replaces fzf with the focus call, so nothing lingers on screen.
+# Fuzzy-pick any aerospace window and focus it ({1} is the window id).
 ff() {
   aerospace list-windows --all |
     fzf --bind 'enter:become(aerospace focus --window-id {1})'
 }
 
-# Open a project under ~/work (nvw) or ~/personal (nvp) in nvim, with
-# tab-completion of that directory's subdirectories.
 _nv_open() { nvim "$1/$2" }
 nvw() { _nv_open "$HOME/work" "$1" }
 nvp() { _nv_open "$HOME/personal" "$1" }
@@ -63,8 +52,7 @@ _nv_dir_completion() {
 }
 compdef _nv_dir_completion nvw nvp
 
-# Pick a private tmuxp workspace, or open one directly with `tp cip`.
-# tmuxp attaches/switches to existing sessions and creates missing ones.
+# Load a tmuxp workspace: `tp cip`, or pick one with fzf.
 tp() {
   local config_dir="${TMUXP_CONFIGDIR:-${XDG_CONFIG_HOME:-$HOME/.config}/tmuxp}"
   local workspace

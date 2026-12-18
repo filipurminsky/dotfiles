@@ -21,10 +21,11 @@ in place — no symlinks. Works identically on macOS and Ubuntu (via Linuxbrew).
 - Codex: `.config/dotfiles/codex-config.toml` (portable preferences)
 - Hand-written scripts in `.local/bin/`
 - `Brewfile` (cross-platform formulae) + `Brewfile.macos` (macOS-only casks,
-  fonts, JDKs and Mac App Store apps via `mas`) + `Brewfile.npm` (global npm
-  packages, installed after fnm provides Node)
+  fonts, JDKs and Mac App Store apps via `mas`)
+- `.config/mise/config.toml` (tools mise installs: the Node versions and pnpm;
+  add more with `mise use -g <tool>@<version>`)
 - `.config/dotfiles/` (this README, `bootstrap.sh`, `teardown.sh`,
-  `node-versions`, `macos-defaults.sh` — the System Settings values this setup
+  `macos-defaults.sh` — the System Settings values this setup
   relies on: dark mode, hidden menu bar, Dock, Spaces order, input sources…)
 - macOS desktop: `.config/aerospace/` (tiling WM), `.config/sketchybar/` (bar +
   plugins), `.config/borders/` — see the note below on the one build artefact
@@ -151,7 +152,8 @@ Move `migrate.dmg` over by AirDrop or a USB stick — not a cloud folder.
 Not covered by any of this: app data with its own sync (browsers, Obsidian
 vaults in iCloud, Teams/Outlook), work-managed apps (Company Portal, VPN,
 Office — your employer's MDM installs those), Docker images, IntelliJ settings
-(use its Settings Sync), and SDKMAN candidates — reinstall or re-sign-in as
+(use its Settings Sync), and tools pinned by a project's own `mise.toml` /
+`.nvmrc` (run `mise install` in that project) — reinstall or re-sign-in as
 needed.
 
 ## Set up a new machine
@@ -188,8 +190,8 @@ dotfiles config filter.strip-automode.required true
 #   Linux  -> apt prereqs -> Linuxbrew -> brew bundle (Brewfile)
 #   macOS  -> Homebrew -> brew bundle (Brewfile + Brewfile.macos casks/fonts/
 #             JDKs/App Store apps)
-# then OMZ, zsh plugins, nvim/yazi configs + plugins, TPM, fnm + Node,
-# global npm packages (Brewfile.npm), Sqlit (MySQL + PostgreSQL drivers), Claude Code
+# then OMZ, zsh plugins, nvim/yazi configs + plugins, TPM, mise tools (Node
+# versions, pnpm), Sqlit (MySQL + PostgreSQL drivers), Claude Code
 # + plugins, optional zsh login shell, git identity, and on macOS the desktop
 # stack (sketchybar helpers + launchd agents, macOS defaults, first AeroSpace
 # launch). A failed package is reported as a !! warning, not fatal; re-run
@@ -207,8 +209,8 @@ the editing/navigation core:
 ~/.config/dotfiles/bootstrap.sh --mode=light
 ```
 Installs **zsh + plugins, tmux + plugins, neovim + plugins, yazi, ripgrep, fzf,
-zoxide, fd** — and skips the full Brewfile, GUI casks/fonts, Node (fnm), and
-SDKMAN. neovim plugins/LSPs install on first launch. Footprint: ~0.4 GB after
+zoxide, fd** — and skips the full Brewfile, GUI casks/fonts, and mise with its
+tools (Node, pnpm). neovim plugins/LSPs install on first launch. Footprint: ~0.4 GB after
 bootstrap, growing as nvim's Mason populates on use.
 
 > On a headless remote (Ubuntu server), GUI apps/fonts are skipped — Nerd Font
@@ -238,8 +240,8 @@ dotfiles push
 Anything installed by hand is invisible to a new machine. Every so often, list
 what is installed but not declared (nothing is removed — it's a dry run):
 ```sh
-cat ~/Brewfile ~/Brewfile.macos ~/Brewfile.npm > /tmp/all.Brewfile
-brew bundle cleanup --file=/tmp/all.Brewfile   # formulae/casks/npm not listed
+cat ~/Brewfile ~/Brewfile.macos > /tmp/all.Brewfile
+brew bundle cleanup --file=/tmp/all.Brewfile   # formulae/casks not listed
 dotfiles status --untracked-files=all ~/.config | head   # untracked configs
 ```
 Add what you want to keep to the matching Brewfile, or `dotfiles add` its

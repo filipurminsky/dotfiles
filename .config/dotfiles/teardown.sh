@@ -44,7 +44,7 @@ while IFS= read -r entry; do
       case "$target" in
         "$HOME"/.config/zsh/plugins/*|"$HOME"/.config/tmux/plugins/*|\
         "$HOME"/.config/nvim|"$HOME"/.config/yazi|\
-        "$HOME"/.local/share/fnm|"$HOME"/.local/share/yazi)
+        "$HOME"/.local/share/mise|"$HOME"/.local/share/fnm|"$HOME"/.local/share/yazi)
           [ -e "$target" ] && { info "rm $target"; rm -rf -- "$target"; }
           ;;
       esac
@@ -112,10 +112,11 @@ if manifest_has "claude"; then
   rm -rf "$HOME/.local/share/claude"
 fi
 
-# Global npm packages (Brewfile.npm) live inside fnm's Node installs and go
-# with ~/.local/share/fnm in step 2.
+# Node versions, pnpm and every other mise-installed tool live in
+# ~/.local/share/mise and go in step 2. So does ~/.local/share/fnm on a machine
+# bootstrapped before the move from fnm to mise.
 
-# 5. SDKMAN (only if bootstrap installed it) ---------------------------------
+# 5. SDKMAN (legacy: only machines bootstrapped before mise replaced it) -----
 if manifest_has "sdkman" && [ -d "$HOME/.sdkman" ]; then
   info "rm ~/.sdkman"; rm -rf "$HOME/.sdkman"
 fi

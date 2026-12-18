@@ -2,10 +2,6 @@
 export PATH="$PATH:/Users/furminsky/.docker/bin"
 # End of Docker Desktop section.
 
-#THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
-export SDKMAN_DIR="$HOME/.sdkman"
-[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+command -v mise >/dev/null 2>&1 && eval "$(mise activate bash --shims)"
 
-
-# ~/.local/bin (hand-written scripts, Antigravity CLI)
 export PATH="$HOME/.local/bin:$PATH"

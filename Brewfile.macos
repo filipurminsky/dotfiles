@@ -46,8 +46,6 @@ cask "ghostty"
 cask "google-chrome"
 # JetBrains Java/Kotlin IDE (Ultimate)
 cask "intellij-idea"
-# Terminal emulator (fallback to Ghostty)
-cask "iterm2"
 # GPU-based terminal emulator
 cask "kitty"
 # Keyboard customiser

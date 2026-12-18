@@ -41,14 +41,15 @@ brew "ffmpeg"
 brew "ffmpeg-full"
 # Utility to determine file types
 brew "file-formula"
-# Fast and simple Node.js version manager
-brew "fnm"
 # Command-line fuzzy finder written in Go
 brew "fzf"
 # Interact with Google Gemini AI models from the command-line
 brew "gemini-cli"
 # GitHub command-line tool
 brew "gh"
+# Distributed revision control system. Ahead of Apple's /usr/bin/git, which is
+# an xcrun shim costing ~8ms per call — the prompt runs git up to 16 times.
+brew "git"
 # Syntax-highlighting pager for git and diff output
 brew "git-delta"
 # Open source programming language to build simple/reliable/efficient software
@@ -85,6 +86,9 @@ brew "lnav"
 brew "libpq"
 # Unified display of technical and tag data for audio/video
 brew "media-info"
+# Polyglot runtime manager (asdf rust clone) — Node, pnpm, JDKs; replaced fnm
+# and SDKMAN. What it installs: ~/.config/mise/config.toml
+brew "mise"
 # Open source relational database management system
 brew "mysql@8.4", link: true
 # Incremental parsing library
