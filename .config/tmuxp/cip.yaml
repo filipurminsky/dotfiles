@@ -1,0 +1,13 @@
+session_name: cip
+start_directory: ~/git
+windows:
+  - layout: main-horizontal
+    options:
+      automatic-rename: false
+      main-pane-height: 65%
+    panes:
+      - shell_command: nvim
+        focus: "true"
+      - shell_command: zsh
+    start_directory: conversational-intelligence-platform
+    window_name: cip

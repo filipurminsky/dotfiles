@@ -1,0 +1,34 @@
+session_name: main
+start_directory: ~/git
+windows:
+- focus: 'true'
+  layout: even-horizontal
+  options:
+    automatic-rename: false
+  panes:
+  # Was `Python` — captured from a pane title by `tmuxp freeze`, not a real
+  # command (no such binary on macOS; it is python3).
+  - focus: 'true'
+    shell_command: python3
+  start_directory: "~"
+  window_name: scratch
+- layout: main-horizontal
+  options:
+    automatic-rename: false
+    main-pane-height: 65%
+  panes:
+  - focus: 'true'
+    shell_command: nvim
+  - zsh
+  start_directory: terraform-aws-call-recording
+  window_name: terraform-aws-call-recording
+- layout: main-horizontal
+  options:
+    automatic-rename: false
+    main-pane-height: 70%
+  panes:
+  - nvim
+  - focus: 'true'
+    shell_command: zsh
+  start_directory: transcription
+  window_name: transcription
