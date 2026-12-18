@@ -103,6 +103,14 @@ if manifest_has "uvtool:sqlit-tui" && have uv; then
   uv tool uninstall sqlit-tui || true
 fi
 
+# 4a. gh extensions (only those bootstrap installed) -------------------------
+if have gh; then
+  grep '^ghext:' "$MANIFEST" 2>/dev/null | cut -d: -f2- | while read -r ext; do
+    info "Removing gh extension $ext"
+    gh extension remove "${ext#*/}" || true
+  done
+fi
+
 # 4b. Claude Code (only if bootstrap installed it) ---------------------------
 # Removes the native install (launcher + versions). ~/.claude settings are
 # tracked dotfiles and go with step 9; session data is left in place.

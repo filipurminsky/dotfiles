@@ -73,6 +73,8 @@ brew "kubecolor"
 brew "kubeconform"
 # Kubernetes command-line interface
 brew "kubernetes-cli"
+# Fast switching of kubectl contexts (kubectx) and namespaces (kubens), fzf-aware
+brew "kubectx"
 # Template-free customization of Kubernetes YAML manifests
 brew "kustomize"
 # Lazier way to manage everything docker
@@ -114,6 +116,8 @@ brew "posting"
 brew "resvg"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
+# ripgrep that also searches PDFs, Office docs, archives, etc. (rga)
+brew "ripgrep-all"
 # Extremely fast Python linter, written in Rust
 brew "ruff"
 # Rust compiler and Cargo package manager
@@ -156,12 +160,12 @@ brew "zoxide"
 # Kubernetes CLI To Manage Your Clusters In Style!
 brew "derailed/k9s/k9s", trusted: true
 # PDF viewer
-brew "homebrew-zathura/zathura/zathura"
+brew "homebrew-zathura/zathura/zathura", trusted: true
 # Comic book plugin for zathura
-brew "homebrew-zathura/zathura/zathura-cb"
+brew "homebrew-zathura/zathura/zathura-cb", trusted: true
 # DJVU plugin for zathura
-brew "homebrew-zathura/zathura/zathura-djvu"
+brew "homebrew-zathura/zathura/zathura-djvu", trusted: true
 # MuPDF backend plugin for zathura
-brew "homebrew-zathura/zathura/zathura-pdf-mupdf"
+brew "homebrew-zathura/zathura/zathura-pdf-mupdf", trusted: true
 # Postscript backend plugin for zathura
-brew "homebrew-zathura/zathura/zathura-ps"
+brew "homebrew-zathura/zathura/zathura-ps", trusted: true

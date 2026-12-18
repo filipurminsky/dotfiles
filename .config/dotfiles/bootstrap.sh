@@ -212,6 +212,22 @@ if [ "$MODE" = full ] && have uv; then
   fi
 fi
 
+# 9a. gh extensions (full only) ----------------------------------------------
+# Homebrew Bundle can't install these. Needs a signed-in gh.
+GH_EXTENSIONS=(dlvhdr/gh-dash)
+if [ "$MODE" = full ] && have gh; then
+  if gh auth status >/dev/null 2>&1; then
+    for ext in "${GH_EXTENSIONS[@]}"; do
+      gh extension list 2>/dev/null | grep -qF "$ext" && continue
+      record "ghext:$ext"
+      info "Installing gh extension $ext"
+      gh extension install "$ext" || warn "gh extension install $ext failed"
+    done
+  else
+    warn "gh not signed in — skipped gh extensions; run gh auth login, then: gh extension install ${GH_EXTENSIONS[*]}"
+  fi
+fi
+
 # 9b. Claude Code + its plugins (full only) ----------------------------------
 # Native installer (self-updating, lives in ~/.local/bin + ~/.local/share/claude).
 # Settings, keybindings and statusline come from this repo; plugins listed under
