@@ -12,8 +12,6 @@ brew "bash"
 brew "bat"
 # Render Markdown in Yazi's Piper previewer
 brew "glow"
-# Secure and free password manager for all of your devices
-brew "bitwarden-cli"
 # Resource monitor. C++ version and continuation of bashtop and bpytop
 brew "btop"
 # Prevent cloud misconfigurations during build-time for IaC tools
