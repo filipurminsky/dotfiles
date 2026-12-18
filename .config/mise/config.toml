@@ -15,5 +15,8 @@ node = ["26.13.1", "24.22.3", "20.20.2"]
 pnpm = "latest"
 
 [settings]
-# Read .nvmrc / .node-version, as fnm did. mise ignores them unless enabled.
-idiomatic_version_file_enable_tools = ["node"]
+# Read .nvmrc / .node-version (as fnm did) and .terraform-version (as tfenv did).
+idiomatic_version_file_enable_tools = ["node", "terraform"]
+# Never auto-trust a project's config (a typed `mise` command would otherwise
+# trust a cloned repo's mise.toml and run its templates); trust is per content.
+paranoid = ["config", "env_files", "plugins"]

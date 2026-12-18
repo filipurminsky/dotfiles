@@ -1,0 +1,3 @@
+logs:
+  since: ''      # empty = show all logs (default '60m' hides quiet containers)
+  tail: '500'    # cap lines so large logs load fast

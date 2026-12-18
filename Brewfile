@@ -1,5 +1,4 @@
 tap "argoproj/tap"
-tap "browsh-org/browsh"
 tap "craftamap/tap"
 tap "derailed/k9s"
 tap "homebrew-zathura/zathura"
@@ -105,7 +104,7 @@ brew "opensc"
 brew "openssh"
 # Archive tool; yazi's ouch.yazi uses it to preview archive contents
 brew "ouch"
-# Swiss-army knife of markup format conversion
+# Swiss-army knife of markup format conversion (also renders HTML mail in aerc)
 brew "pandoc"
 # PDF rendering library (based on the xpdf-3.0 code base)
 brew "poppler"
@@ -129,8 +128,6 @@ brew "shfmt"
 brew "sops"
 # Tail multiple Kubernetes pods & their containers
 brew "stern"
-# Terraform version manager inspired by rbenv
-brew "tfenv"
 # Terminal multiplexer
 brew "tmux"
 # Manage tmux workspaces from YAML/JSON session definitions
@@ -145,8 +142,6 @@ brew "tree-sitter-cli"
 brew "trivy"
 # Extremely fast Python package installer and resolver, written in Rust
 brew "uv"
-# Pager / text-based web browser (renders HTML email in aerc)
-brew "w3m"
 # Blazing fast terminal file manager written in Rust, based on async I/O
 # Pinned to stable formula (not HEAD) to prevent breaking plugin API changes
 brew "yazi"
@@ -158,8 +153,6 @@ brew "yq"
 brew "zellij"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
-# The modern, text-based browser
-brew "browsh-org/browsh/browsh"
 # Kubernetes CLI To Manage Your Clusters In Style!
 brew "derailed/k9s/k9s", trusted: true
 # PDF viewer
